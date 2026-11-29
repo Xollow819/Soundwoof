@@ -216,7 +216,8 @@ struct MixerView: View {
     // MARK: - Apps Section
 
     private var appsSectionCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let apps = filteredApps
+        return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Text("Apps")
                     .font(.caption.weight(.semibold))
@@ -290,7 +291,7 @@ struct MixerView: View {
 
             if model.apps.isEmpty {
                 appsEmptyState
-            } else if filteredApps.isEmpty {
+            } else if apps.isEmpty {
                 VStack(spacing: 6) {
                     Text("No apps matching \"\(searchText)\"")
                         .font(.callout.weight(.medium))
@@ -303,25 +304,34 @@ struct MixerView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
+            } else if apps.count <= 3 {
+                VStack(spacing: 6) {
+                    appRows(apps)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             } else {
                 ScrollView {
                     LazyVStack(spacing: 6) {
-                        ForEach(filteredApps) { app in
-                            AppMixerRow(
-                                app: app,
-                                engineEnabled: model.enabled,
-                                onSetVolume: { model.setVolume($0, for: app.id) },
-                                onToggleMute: { model.toggleMute(for: app.id) }
-                            )
-                        }
+                        appRows(apps)
                     }
                     .padding(.vertical, 2)
                 }
-                .frame(maxHeight: 248)
+                .frame(height: 248)
             }
         }
         .padding(11)
         .soundwoofContentCard()
+    }
+
+    private func appRows(_ apps: [MixerApp]) -> some View {
+        ForEach(apps) { app in
+            AppMixerRow(
+                app: app,
+                engineEnabled: model.enabled,
+                onSetVolume: { model.setVolume($0, for: app.id) },
+                onToggleMute: { model.toggleMute(for: app.id) }
+            )
+        }
     }
 
     private var appsEmptyState: some View {
