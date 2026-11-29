@@ -5,6 +5,7 @@
 </p>
 
 <h1 align="center">Soundwoof</h1>
+<p align="center"><strong>FXSound Alternative for Mac OS</strong></p>
 
 <p align="center">
 <a href="https://github.com/Xollow819/Soundwoof/releases"><img src="https://img.shields.io/github/v/release/Xollow819/Soundwoof?style=flat&colorA=111111&colorB=0891b2&label=release" alt="GitHub release"></a>
@@ -16,7 +17,7 @@
 </p>
 
 <p align="center">
-Native Apple silicon menu bar mixer and real-time audio studio for macOS.
+Native Apple silicon menu bar mixer and real-time audio studio.
 </p>
 
 <p align="center">
