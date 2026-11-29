@@ -1,0 +1,16 @@
+FxSound factory preset files
+
+The unmodified .fac files in Factsoft/ come from the FxSound project.
+They are the files listed in the FxSound Windows installer manifest.
+
+Source repository
+https://github.com/fxsound2/fxsound-app
+
+Source revision
+c5ce4f0306457f8f7ebb3684d6cb46f467a543f4
+
+Source directory
+https://github.com/fxsound2/fxsound-app/tree/c5ce4f0306457f8f7ebb3684d6cb46f467a543f4/Installer/Resources/Factsoft
+
+These files are distributed with the upstream GNU Affero General Public
+License version 3, included in LICENSE in this directory.
