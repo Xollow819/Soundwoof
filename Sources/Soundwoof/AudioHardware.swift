@@ -82,6 +82,10 @@ enum HAL {
         read(system, address(kAudioHardwarePropertyDefaultOutputDevice), initial: AudioDeviceID(0))
     }
 
+    static func allowIdleSleep() {
+        _ = write(system, address(kAudioHardwarePropertySleepingIsAllowed), value: UInt32(1))
+    }
+
     static func setDefaultOutput(_ device: AudioDeviceID) throws {
         let status = write(system, address(kAudioHardwarePropertyDefaultOutputDevice), value: device)
         if status != noErr { throw HardwareError(operation: "Couldn’t select the output device", status: status) }

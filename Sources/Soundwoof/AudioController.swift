@@ -238,8 +238,10 @@ final class AudioController {
         let outputID = selected?.info.id ?? ""
         let softwareVolume = softwareVolumes[outputID, default: 1]
         var message = routingMessage
-        if requested, let selected {
+        if requested, let selected, !apps.isEmpty {
             if output == nil {
+                // The mixer follows other apps' playback and should not keep the Mac awake.
+                HAL.allowIdleSleep()
                 var status: OSStatus = 0
                 output = sw_output_create(selected.device, selected.rate, &status)
                 outputStartedAt = ProcessInfo.processInfo.systemUptime
@@ -262,8 +264,9 @@ final class AudioController {
                     message = routingMessage
                 }
             }
-        } else if requested {
-            message = "Waiting for an audio output."
+        } else {
+            if output != nil { stopAudio() }
+            if requested, selected == nil { message = "Waiting for an audio output." }
         }
 
         let snapshot = AudioSnapshot(
@@ -274,8 +277,8 @@ final class AudioController {
             hardwareVolume: hardwareVolume,
             softwareVolume: softwareVolume,
             processedPeak: output.map { Double(sw_output_take_peak($0)) } ?? 0,
-            enabled: output != nil,
-            isStarting: requested && output == nil,
+            enabled: requested && selected != nil,
+            isStarting: requested && selected == nil,
             message: message
         )
         DispatchQueue.main.async { [onSnapshot] in onSnapshot(snapshot) }
