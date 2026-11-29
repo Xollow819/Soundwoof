@@ -26,7 +26,7 @@ Native Apple silicon menu bar mixer and real-time audio studio for macOS.
 
 ## Quick start
 
-1. Download the latest `Soundwoof-v0.1.0-arm64.zip` from [GitHub Releases](https://github.com/Xollow819/Soundwoof/releases), unzip it, and move `Soundwoof.app` into `/Applications` (or build locally with `./Scripts/build-app.sh`).
+1. Download `Soundwoof-v0.1.0-arm64.dmg` from [GitHub Releases](https://github.com/Xollow819/Soundwoof/releases), open it, and drag `Soundwoof.app` into **Applications** (a `.zip` archive is also attached, or build locally with `./Scripts/build-app.sh`).
 2. Open `Soundwoof.app` — a waveform icon appears in your macOS menu bar.
 3. Play audio from two apps (for example Safari and Music or Spotify).
 4. Click the Soundwoof menu bar icon and turn on the audio engine. Allow **System Audio Recording** if macOS prompts you.
@@ -90,6 +90,12 @@ Requires an **Apple silicon** Mac (`arm64`) with **macOS SDK 26 or newer** (Xcod
 ```sh
 ./Scripts/build-app.sh
 open dist/Soundwoof.app
+```
+
+To also package a drag-to-Applications `.dmg` into `dist/`:
+
+```sh
+./Scripts/build-dmg.sh
 ```
 
 To sign with your own code-signing identity instead of ad-hoc signing (`-`):
