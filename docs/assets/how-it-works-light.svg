@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" fill="none">
+  <defs>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#007dad"/>
+    </marker>
+    <linearGradient id="accent-card-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f7fc"/>
+      <stop offset="100%" stop-color="#f2fbfe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Step 1: Source Apps -->
+  <rect x="8" y="24" width="154" height="128" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="85" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Source Apps</text>
+  <rect x="26" y="70" width="118" height="22" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="38" cy="81" r="3.5" fill="#007dad"/>
+  <text x="48" y="85" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#334155">Safari · 65%</text>
+  <rect x="26" y="98" width="118" height="22" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="38" cy="109" r="3.5" fill="#007dad"/>
+  <text x="48" y="113" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#334155">Music · 90%</text>
+  <text x="85" y="138" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" fill="#64748b">Direct fallback if blocked</text>
+
+  <path d="M 164 88 L 188 88" stroke="#007dad" stroke-width="2" marker-end="url(#arrow-light)"/>
+
+  <!-- Step 2: Process Taps -->
+  <rect x="192" y="24" width="160" height="128" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="272" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Process Taps</text>
+  <text x="272" y="78" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11.5" fill="#334155">Core Audio Tap API</text>
+  <text x="272" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#64748b">Driverless capture</text>
+  <rect x="214" y="112" width="116" height="24" rx="12" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
+  <text x="272" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#0369a1">Per-App Gain &amp; Mute</text>
+
+  <path d="M 354 88 L 378 88" stroke="#007dad" stroke-width="2" marker-end="url(#arrow-light)"/>
+
+  <!-- Step 3: Real-Time DSP -->
+  <rect x="382" y="16" width="290" height="144" rx="16" fill="url(#accent-card-light)" stroke="#007dad" stroke-width="1.75"/>
+  <text x="527" y="44" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="700" fill="#0c4a6e">SoundwoofRT DSP Engine</text>
+  <text x="527" y="62" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#0369a1">Lock-free C audio callback · 12 ms parameter ramping</text>
+
+  <rect x="398" y="76" width="124" height="30" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="460" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#0f172a">Up to 31-Band EQ</text>
+
+  <rect x="532" y="76" width="124" height="30" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="594" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#0f172a">Bass &amp; Clarity</text>
+
+  <rect x="398" y="114" width="124" height="30" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="460" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#0f172a">Width &amp; Ambience</text>
+
+  <rect x="532" y="114" width="124" height="30" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+  <text x="594" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#0f172a">Dynamics &amp; Limiter</text>
+
+  <path d="M 674 88 L 698 88" stroke="#007dad" stroke-width="2" marker-end="url(#arrow-light)"/>
+
+  <!-- Step 4: Output -->
+  <rect x="702" y="24" width="170" height="128" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="787" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" fill="#0f172a">macOS Output</text>
+  <text x="787" y="78" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11.5" fill="#334155">Hardware Master</text>
+  <text x="787" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#64748b">or Managed Mix</text>
+  <rect x="724" y="112" width="126" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="787" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="600" fill="#334155">FX On / Off Bypass</text>
+</svg>

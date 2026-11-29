@@ -36,9 +36,10 @@ mkdir -p dist
 staging="$(mktemp -d "dist/.soundwoof.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
 bundle="$staging/Soundwoof.app"
-mkdir -p "$bundle/Contents/MacOS"
+mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 install -m 755 "$binary_dir/Soundwoof" "$bundle/Contents/MacOS/Soundwoof"
 install -m 644 Scripts/Info.plist "$bundle/Contents/Info.plist"
+install -m 644 Resources/AppIcon.icns "$bundle/Contents/Resources/AppIcon.icns"
 ditto Resources/FxSound "$bundle/Contents/Resources/FxSound"
 
 codesign --force --sign "$signature" "$bundle"
